@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-obsidian: #0A0A0A;
+  --color-gold: #C5A059;
+  --color-gold-accent: #8E6F3E;
+  --color-surface: #161616;
+
+  --animate-pulse-gold: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes pulse-gold {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 15px rgba(197, 160, 89, 0);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-obsidian text-white font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.glass {
+  @apply backdrop-blur-md bg-obsidian/80 border-b border-white/10;
+}
+
+.text-reveal {
+  overflow: hidden;
+}
+
